@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何审核 AI 写的代码？从写代码到上线，一套保证产品质量的全流程｜影片摘要</title>
+<style>
+:root { --bg:#0f1420; --card:#1a2232; --card2:#141b29; --fg:#e8ecf4;
+        --muted:#8b96ab; --accent:#4da3ff; --accent2:#ffd166; --line:#2a3550; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+       line-height:1.7; padding:24px 16px 60px; }
+.wrap { max-width:860px; margin:0 auto; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px;
+        padding:20px 22px; margin-bottom:18px; }
+h1 { font-size:1.35rem; line-height:1.45; margin-bottom:6px; }
+h2 { font-size:1.05rem; color:var(--accent2); margin-bottom:12px;
+     padding-bottom:8px; border-bottom:1px solid var(--line); }
+.meta { color:var(--muted); font-size:.88rem; }
+.thumb { width:100%; border-radius:10px; display:block; margin-bottom:14px; }
+.oneline { font-size:1.05rem; background:var(--card2); border-left:4px solid var(--accent);
+           padding:12px 16px; border-radius:8px; }
+ul.points li { margin:0 0 10px 1.2em; }
+.chapter { display:flex; gap:12px; padding:10px 0; border-bottom:1px dashed var(--line); }
+.chapter:last-child { border-bottom:none; }
+.chapter .t { flex:0 0 64px; font-variant-numeric:tabular-nums; }
+.chapter .body b { display:block; }
+.chapter .body span { color:var(--muted); font-size:.92rem; }
+.quote { background:var(--card2); border-radius:8px; padding:10px 14px; margin-bottom:10px;
+         border-left:3px solid var(--accent2); font-size:.95rem; }
+.badge { display:inline-block; background:var(--card2); border:1px solid var(--line);
+         border-radius:999px; padding:2px 10px; font-size:.78rem; color:var(--muted); margin-right:6px; }
+.footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:30px; }
+pre.raw { white-space:pre-wrap; font-family:inherit; }
+/* index */
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:12px;
+        overflow:hidden; transition:transform .12s; }
+.item:hover { transform:translateY(-3px); }
+.item img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+.item .pad { padding:12px 14px; }
+.item .pad b { display:block; font-size:.95rem; line-height:1.45; margin-bottom:6px; }
+.item .pad p { color:var(--muted); font-size:.85rem;
+               display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <a href="https://www.youtube.com/watch?v=h0ALH6qBb7k" target="_blank"><img class="thumb" src="https://i.ytimg.com/vi/h0ALH6qBb7k/hqdefault.jpg" alt="縮圖"></a>
+    <h1><a href="https://www.youtube.com/watch?v=h0ALH6qBb7k" target="_blank">如何审核 AI 写的代码？从写代码到上线，一套保证产品质量的全流程</a></h1>
+    <div class="meta">马克的技术工作坊</div>
+    <div style="margin-top:10px"><span class="badge">字幕語言：zh-Hant</span><span class="badge">人工字幕</span><span class="badge">摘要日期：2026-12-19</span></div>
+  </div>
+  <div class="card"><div class="oneline">💡 Claude Code 團隊用四階段多層關卡與 AI 審核流程，在人力最少介入下，兼顧大量 AI 產出代碼的品質。</div></div><div class="card"><h2>📌 重點整理</h2><ul class="points"><li>AI 寫碼量大，逐行看不完、不看不放心、只審重點又難判斷，Anthropic 的答案是一套涵蓋 PR 前、PR 中、合併時、合併後的整體流程，而非單一審核環節。</li><li>PR 前：先給 AI 運行程式、看網頁、截圖等工具，讓它自己驗證產品能正常運作；再開全新 agent 只拿目標與改動來審代碼，因無原有思路包袱，反而更客觀、不易遺漏。</li><li>PR 中依序是 CI、AI 審核、安全審核、按風險審批；前三者為機器檢查，只有最後一關需要人。</li><li>AI 審核分三步：發現問題（目標達成、與系統契合、影響範圍）、篩選掉無關緊要的意見（如風格、冗餘）、處理問題；每條意見必須修改或寫明理由關閉，否則 PR 不能前進。</li><li>優化 AI 審核靠三件事：用真實線上事故建評測集打分；以作者反饋與「已確認無問題的 PR」統計無效意見比例；控制審核輪數避免無限來回（曾有 PR 一晚改 50 多輪）。</li><li>控制輪數的四條規則：三輪未過就停下來重想思路、後幾輪只看新改動、同類問題一次全部指出、不重複提已提過的意見；效果是一輪就通過的 PR 比例從 65% 升到 78%。</li><li>風險分三檔：低風險（文件、文案、內部功能）自動檢查過即可；中風險一人批准；高風險（如計費、自動更新）需兩人批准。</li><li>合併時用合併隊列，每個 PR 都和最新主分支合在一起再測，擋下單獨測沒問題、合併後才出錯的 PR；合併後以功能開關（先對內部員工）、latest→stable 逐步上線、關開關或重新發布回滾，層層把關。</li><li>人只負責五件事：判斷該做什麼、審高風險代碼、把關架構、閱讀證據（測試輸出、截圖等）、為結果負責；6~9 月合併的 PR 增加一倍多，回滾比例卻下降 40% 以上。</li></ul></div><div class="card"><h2>🕐 章節導覽（點時間跳轉）</h2><div class="chapter"><div class="t"><a href="https://www.youtube.com/watch?v=h0ALH6qBb7k&t=0s" target="_blank">00:00</a></div><div class="body"><b>問題背景與文章來源</b><span>AI 寫碼量大難以審核，介紹 Anthropic 文章與 Claude Code 約 90% 代碼由 AI 撰寫。</span></div></div><div class="chapter"><div class="t"><a href="https://www.youtube.com/watch?v=h0ALH6qBb7k&t=88s" target="_blank">01:28</a></div><div class="body"><b>傳統發布流程與四階段</b><span>回顧 PR、自動檢查、審核、合併、發布，並劃分 PR 前／中、合併時／後四階段。</span></div></div><div class="chapter"><div class="t"><a href="https://www.youtube.com/watch?v=h0ALH6qBb7k&t=137s" target="_blank">02:17</a></div><div class="body"><b>階段一：PR 前</b><span>讓 AI 具備驗證產品的能力，再用全新 agent 檢查代碼質量。</span></div></div><div class="chapter"><div class="t"><a href="https://www.youtube.com/watch?v=h0ALH6qBb7k&t=329s" target="_blank">05:29</a></div><div class="body"><b>階段二：CI 與 AI 審核流程</b><span>AI 審核的發現、篩選、處理三步驟。</span></div></div><div class="chapter"><div class="t"><a href="https://www.youtube.com/watch?v=h0ALH6qBb7k&t=428s" target="_blank">07:08</a></div><div class="body"><b>AI 審核的三項優化</b><span>用線上問題建評測集、識別無效意見、控制審核輪數。</span></div></div><div class="chapter"><div class="t"><a href="https://www.youtube.com/watch?v=h0ALH6qBb7k&t=864s" target="_blank">14:24</a></div><div class="body"><b>安全審核與按風險審批</b><span>單獨安全審核，並依低／中／高風險決定需要零／一／兩人批准。</span></div></div><div class="chapter"><div class="t"><a href="https://www.youtube.com/watch?v=h0ALH6qBb7k&t=952s" target="_blank">15:52</a></div><div class="body"><b>階段三與四：合併隊列與上線後把關</b><span>合併隊列、功能開關、逐步上線、觀察與回滾。</span></div></div><div class="chapter"><div class="t"><a href="https://www.youtube.com/watch?v=h0ALH6qBb7k&t=1219s" target="_blank">20:19</a></div><div class="body"><b>人的角色與總結</b><span>人只做五件事，重新劃分人與 AI 分工：人掌舵、AI 執行。</span></div></div></div><div class="card"><h2>✨ 金句與關鍵數據</h2><div class="quote">每個關卡都不完美，但層層串聯，bug 要一路混到用戶手裡就非常難了（19:25 前後）</div><div class="quote">目標是在保證產品質量的前提下，儘量減少人的參與，因為人的時間和注意力才是最寶貴的（20:19）</div><div class="quote">只需審一輪就能通過的 PR 比例，從 65% 漲到 78%（14:00 前後）</div><div class="quote">6～9 月合併的 PR 翻了一倍多，需回滾的比例反而下降 40% 以上（22:59）</div><div class="quote">Humans steer, Agents execute：人來掌舵，AI 來執行（23:46）</div></div><div class="card"><h2>👥 適合誰看</h2><p>使用 AI 寫程式、想建立代碼審核與上線流程的開發者與技術主管。</p></div>
+  <div class="footer"><a href="index.html">← 影片摘要庫</a>　·　yt_summary.py 產生</div>
+</div>
+</body>
+</html>
